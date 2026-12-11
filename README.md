@@ -1,7 +1,9 @@
-# QLoRA Instruction-Tuning of a Small LLM for Hindi (P16)
+# Hindi-QLoRA-Instruct: QLoRA Instruction-Tuning of a Small LLM for Hindi
 
-Deep Learning course project P16, team 16, section-b:
-Pranjal Dubey, Sunny Kumar, Shahid Ansari, Ompal Yadav.
+This project started as Deep Learning course project P16 (team 16, section-b), built by
+Pranjal Dubey, Sunny Kumar, Shahid Ansari and Ompal Yadav. The course version is finished.
+This repository continues it as an independent project maintained by Pranjal Dubey, and keeps the
+full commit history of the original work. See [TASKS.md](TASKS.md) for what was done and what is next.
 
 **Goal.** Make a small open LLM (1–3B parameters) follow instructions in Hindi, using QLoRA on a free Colab or Kaggle T4 GPU.
 
@@ -85,7 +87,7 @@ The source is the Hindi subset (`language_code == "hin"`) of [CohereLabs/aya_dat
 - Splits are made **by prompt**. Some prompts appear more than once (an original annotation plus re-annotations), and all copies of a prompt go to the same split. No test prompt appears in train or val. 25 test prompts have more than one reference answer, and all of them are kept in `references`.
 - `train.jsonl` is stored in a fixed shuffled order, so `--train-size N` takes the first N rows. This makes the data-size subsets nested (100 ⊂ 250 ⊂ 500 ⊂ 775).
 
-The split is committed. **Don't regenerate it** unless the whole team agrees, because changing it makes earlier results incomparable.
+The split was committed in the course version. **Don't regenerate it** unless you accept that earlier results become incomparable. `data/` and `figures/` were removed from the repository at the end of the course. `src/prepare_data.py` rebuilds the data from Aya, and the removed files are in the git history.
 
 ## Training setup
 
@@ -160,7 +162,7 @@ python src/judge_vs_human.py
 
 ## Still to do
 
-The work is split across the team in [TASKS.md](TASKS.md), with one GitHub issue per task.
+The course-project task split and the plan for the next version are in [TASKS.md](TASKS.md).
 
 - [x] LLM-judge script and fixed judge prompt
 - [x] Human rating sheet (blind, randomised order)
