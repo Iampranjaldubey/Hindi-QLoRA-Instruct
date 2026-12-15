@@ -25,6 +25,8 @@ data/
   test_near_duplicates.json  test and validation prompts that nearly match a training row (split unchanged)
 figures/
   token_lengths.png       token-length histogram of the training examples
+  quality_vs_rank.png, quality_vs_data_size.png, quality_vs_memory.png, loss_curves.png
+                          plots from src/analyze.py
 notebooks/
   p16_qlora_hindi.ipynb   Colab/Kaggle notebook: baseline, training, generation, grid
 src/
@@ -87,7 +89,7 @@ The source is the Hindi subset (`language_code == "hin"`) of [CohereLabs/aya_dat
 - Splits are made **by prompt**. Some prompts appear more than once (an original annotation plus re-annotations), and all copies of a prompt go to the same split. No test prompt appears in train or val. 25 test prompts have more than one reference answer, and all of them are kept in `references`.
 - `train.jsonl` is stored in a fixed shuffled order, so `--train-size N` takes the first N rows. This makes the data-size subsets nested (100 ⊂ 250 ⊂ 500 ⊂ 775).
 
-The split was committed in the course version. **Don't regenerate it** unless you accept that earlier results become incomparable. `data/` and `figures/` were removed from the repository at the end of the course. `src/prepare_data.py` rebuilds the data from Aya, and the removed files are in the git history.
+The split was committed in the course version and is in `data/splits/`. **Don't regenerate it** unless you accept that earlier results become incomparable. `prepare_data.py` does not pin a dataset revision, so if Aya changes upstream, a rebuild can give a different split.
 
 ## Training setup
 
